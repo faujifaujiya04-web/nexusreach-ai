@@ -1,0 +1,31 @@
+# Environment secrets
+.env
+.env.local
+
+# Databases
+backend/*.db
+backend/*.db-journal
+
+# Python
+backend/venv/
+backend/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node/JavaScript
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/local.properties
+.eslintcache
+
+# Editor configs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

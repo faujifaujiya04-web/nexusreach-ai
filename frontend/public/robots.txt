@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nexusreach.ai/sitemap.xml

@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-darkBg text-gray-100 antialiased font-sans overflow-x-hidden selection:bg-purple-600 selection:text-white;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.03) 0%, transparent 40%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.4);
+}
+
+/* Premium Glassmorphism Card Utility */
+.glass-card {
+  background: rgba(10, 3, 38, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(168, 85, 247, 0.25);
+  box-shadow: 0 0 30px -5px rgba(168, 85, 247, 0.1);
+}
+
+/* Glowing Cyber Border Gradient Utilities */
+.cyber-glow-purple {
+  box-shadow: 0 0 40px -10px rgba(168, 85, 247, 0.2);
+}
+
+.cyber-glow-cyan {
+  box-shadow: 0 0 40px -10px rgba(6, 182, 212, 0.2);
+}
+
+.cyber-border-gradient {
+  position: relative;
+  border-radius: 12px;
+  background: linear-gradient(to right, #8b5cf6, #06b6d4);
+  padding: 1px;
+}
+
+.cyber-border-content {
+  background: #030014;
+  border-radius: 11px;
+  height: 100%;
+  width: 100%;
+}
+
+/* Stepper Processing Pulsing Glows */
+.pulse-glow-purple {
+  box-shadow: 0 0 15px 2px rgba(168, 85, 247, 0.4);
+}
+
+.pulse-glow-cyan {
+  box-shadow: 0 0 15px 2px rgba(6, 182, 212, 0.4);
+}
+
+/* Animations & Transitions */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Confetti Falling Keyframes */
+@keyframes fall {
+  0% {
+    top: -5%;
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    top: 105%;
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-fall {
+  animation: fall linear forwards;
+}
+
+/* --- Premium Micro-Interaction Utilities --- */
+
+/* Hover Lift */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 12px 30px -10px rgba(168, 85, 247, 0.15);
+}
+
+/* Magnetic Lift */
+.magnetic-lift {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.magnetic-lift:hover {
+  transform: scale(1.05) translateY(-2px);
+}
+
+/* Glass Reflection Shine */
+.glass-reflection {
+  position: relative;
+  overflow: hidden;
+}
+.glass-reflection::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 55%
+  );
+  transform: rotate(-45deg);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.glass-reflection:hover::after {
+  transform: translate(50%, 50%) rotate(-45deg);
+}
+
+/* Floating Icon Loop */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Skeleton Loading Pulsing */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.03);
+  }
+  50% {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+.skeleton-loading {
+  animation: skeleton-pulse 1.8s infinite ease-in-out;
+}
+
+/* Pulsing Ripple Border Glow */
+@keyframes ripple-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.2), 0 0 0 1px rgba(168, 85, 247, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent, 0 0 0 1px rgba(168, 85, 247, 0);
+  }
+}
+.ripple-glow {
+  animation: ripple-pulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Audio Waveform Bounce keyframes */
+@keyframes wave-bounce {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1.4);
+  }
+}
+.animate-wave-bar {
+  animation: wave-bounce 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+
